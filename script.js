@@ -1,55 +1,58 @@
+// See 'N' Say Storymaker - JavaScript (Part 1)
+// -------------------------------------------
+// In this step we:
+// - Define the word options for each part of the sentence
+// - Track current choices
+// - Grab basic DOM elements when the page loads
 
-// Arrays of words/phrases for each part of the story
+// Word/phrase options for each part of the story
 const wordOptions = [
-    ["The cat", "A dog", "The dragon", "My grandma", "An alien"],
-    ["jumps", "runs", "flies", "sings", "dances"],
-    ["over the hill", "through the forest", "into space", "across the river", "under the bed"],
-    ["quickly", "silently", "happily", "angrily", "carefully"],
-    ["to find a treasure.", "to meet a friend.", "to save the day.", "to eat cookies.", "to explore a cave."]
+  // Part 1: subject
+  ["The cat", "A dog", "The dragon", "My grandma", "An alien"],
+
+  // Part 2: verb
+  ["jumps", "runs", "flies", "dances", "teleports"],
+
+  // Part 3: adverb / how
+  ["happily", "slowly", "awkwardly", "like a ninja", "without stopping"],
+
+  // Part 4: preposition / extra
+  ["over", "through", "around", "towards", "away from"],
+
+  // Part 5: object / ending
+  ["a giant sandwich", "the spooky castle", "a puddle of slime", "the moon", "a pile of homework"]
 ];
 
-// Store the selected index for each word
-let selectedIndices = [0, 0, 0, 0, 0];
+// Store the currently selected index for each part (null = not chosen yet)
+let currentIndices = [null, null, null, null, null];
 
-// Function to update button text when clicked
-function cycleWord(buttonId, wordArrayIndex) {
-    const button = document.getElementById(buttonId);
-    selectedIndices[wordArrayIndex] = (selectedIndices[wordArrayIndex] + 1) % wordOptions[wordArrayIndex].length;
-    button.textContent = wordOptions[wordArrayIndex][selectedIndices[wordArrayIndex]];
-}
+// Arrays to hold references to the 5 word buttons and choice spans
+const wordButtons = [];
+const choiceSpans = [];
 
-// Assign event listeners to word buttons
-document.getElementById("word1").addEventListener("click", () => cycleWord("word1", 0));
-document.getElementById("word2").addEventListener("click", () => cycleWord("word2", 1));
-document.getElementById("word3").addEventListener("click", () => cycleWord("word3", 2));
-document.getElementById("word4").addEventListener("click", () => cycleWord("word4", 3));
-document.getElementById("word5").addEventListener("click", () => cycleWord("word5", 4));
+// Other important elements
+let storyOutput;
+let showStoryBtn;
+let randomStoryBtn;
+let resetStoryBtn;
 
-// Function to display the story
-function showStory() {
-    const story = selectedIndices.map((index, i) => wordOptions[i][index]).join(" ");
-    document.getElementById("storyOutput").textContent = story;
-}
+// Run this after the HTML document has loaded
+document.addEventListener("DOMContentLoaded", function () {
+  // Get references to the five word buttons and their labels
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.getElementById("word" + i);
+    const choice = document.getElementById("choice" + i);
 
-// Function to generate a random story
-function randomStory() {
-    selectedIndices = selectedIndices.map((_, i) => Math.floor(Math.random() * wordOptions[i].length));
-    selectedIndices.forEach((index, i) => {
-        document.getElementById(`word${i+1}`).textContent = wordOptions[i][index];
-    });
-    showStory();
-}
+    wordButtons.push(btn);
+    choiceSpans.push(choice);
+  }
 
-// Function to reset selections
-function resetStory() {
-    selectedIndices = [0, 0, 0, 0, 0];
-    selectedIndices.forEach((index, i) => {
-        document.getElementById(`word${i+1}`).textContent = `Word ${i+1}`;
-    });
-    document.getElementById("storyOutput").textContent = "";
-}
+  // Get the story output and control buttons
+  storyOutput = document.getElementById("storyOutput");
+  showStoryBtn = document.getElementById("showStory");
+  randomStoryBtn = document.getElementById("randomStory");
+  resetStoryBtn = document.getElementById("resetStory");
 
-// Event listeners for control buttons
-document.getElementById("showStory").addEventListener("click", showStory);
-document.getElementById("randomStory").addEventListener("click", randomStory);
-document.getElementById("resetStory").addEventListener("click", resetStory);
+  // For now, just confirm setup in the console
+  console.log("Storymaker JS Part 1 loaded. Elements are wired up.");
+});
