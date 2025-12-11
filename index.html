@@ -4,15 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>See 'N' Say Storymaker</title>
-
-  <!-- NEW: Link CSS file -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>See 'N' Say Storymaker</h1>
-  <p>Coming soon...</p>
+  <main class="toy-shell">
+    <h1 class="title">See 'N' Say Storymaker</h1>
+    <p class="subtitle">
+      Click each button to cycle through the words.<br>
+      When all 5 parts are chosen, click <strong>Show Story</strong>.
+    </p>
 
-  <!-- NEW: Link JS file -->
+    <!-- Word selection buttons -->
+    <section class="word-wheel">
+      <div class="word-slot">
+        <button id="word1" class="word-btn" type="button">Part 1</button>
+        <p class="choice-label">Choice: <span id="choice1">–</span></p>
+      </div>
+
+      <div class="word-slot">
+        <button id="word2" class="word-btn" type="button">Part 2</button>
+        <p class="choice-label">Choice: <span id="choice2">–</span></p>
+      </div>
+
+      <div class="word-slot">
+        <button id="word3" class="word-btn" type="button">Part 3</button>
+        <p class="choice-label">Choice: <span id="choice3">–</span></p>
+      </div>
+
+      <div class="word-slot">
+        <button id="word4" class="word-btn" type="button">Part 4</button>
+        <p class="choice-label">Choice: <span id="choice4">–</span></p>
+      </div>
+
+      <div class="word-slot">
+        <button id="word5" class="word-btn" type="button">Part 5</button>
+        <p class="choice-label">Choice: <span id="choice5">–</span></p>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button id="showStory" class="action-btn primary" type="button">Show Story</button>
+      <button id="randomStory" class="action-btn" type="button">Random Story</button>
+      <button id="resetStory" class="action-btn secondary" type="button">Reset</button>
+    </section>
+
+    <!-- Story output -->
+    <section class="story-panel">
+      <h2>Your Story</h2>
+      <p id="storyOutput" class="story-text">
+        Choose your words, then click “Show Story” to see your silly sentence!
+      </p>
+    </section>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
